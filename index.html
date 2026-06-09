@@ -1,0 +1,5551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسبي منيو | لبن قطر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --orange: #FF6B00;
+  --orange-light: #FF8C35;
+  --orange-glow: #FFB870;
+  --black: #0A0A0A;
+  --black2: #111111;
+  --black3: #1A1A1A;
+  --black4: #222222;
+  --black5: #2A2A2A;
+  --text-primary: #FFFFFF;
+  --text-secondary: #CCCCCC;
+  --text-muted: #888888;
+  --border: rgba(255,107,0,0.25);
+  --border-strong: rgba(255,107,0,0.5);
+  --card-bg: #141414;
+  --section-radius: 16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--black);
+  color: var(--text-primary);
+  font-family: 'Tajawal', sans-serif;
+  direction: rtl;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(135deg, #0A0A0A 0%, #1a0800 50%, #0A0A0A 100%);
+  border-bottom: 2px solid var(--orange);
+  padding: 28px 40px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center top, rgba(255,107,0,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.header-logo {
+  font-family: 'Amiri', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--orange);
+  text-shadow: 0 0 30px rgba(255,107,0,0.6), 0 0 60px rgba(255,107,0,0.3);
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+.header-sub1 {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #DDDDDD;
+  margin-top: 8px;
+  text-shadow: 0 0 15px rgba(255,255,255,0.2);
+  letter-spacing: 4px;
+}
+.header-sub2 {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--orange-glow);
+  margin-top: 6px;
+  text-shadow: 0 0 20px rgba(255,184,112,0.5);
+}
+.header-stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.header-stat {
+  text-align: center;
+}
+.header-stat-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--orange);
+  text-shadow: 0 0 15px rgba(255,107,0,0.5);
+}
+.header-stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+/* ===== NAV TABS ===== */
+.nav-bar {
+  background: var(--black2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--orange) transparent;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-tab {
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-family: 'Tajawal', sans-serif;
+  background: none;
+  border-top: none; border-right: none; border-left: none;
+}
+.nav-tab:hover { color: var(--orange-light); }
+.nav-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+/* ===== MAIN LAYOUT ===== */
+.main { padding: 24px 20px; max-width: 1400px; margin: 0 auto; }
+
+/* ===== SECTION VIEWS ===== */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ===== SEARCH BAR ===== */
+.search-wrap {
+  position: relative;
+  margin-bottom: 24px;
+}
+.search-input {
+  width: 100%;
+  padding: 16px 56px 16px 20px;
+  background: var(--black3);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-family: 'Tajawal', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+  direction: rtl;
+}
+.search-input:focus { border-color: var(--orange); }
+.search-input::placeholder { color: var(--text-muted); }
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: var(--orange);
+}
+.search-results {
+  background: var(--black3);
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  margin-top: 8px;
+  overflow: hidden;
+  display: none;
+}
+.search-result-item {
+  padding: 14px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: rgba(255,107,0,0.1); }
+.search-result-name { font-size: 16px; font-weight: 600; }
+.search-result-section {
+  font-size: 12px;
+  color: var(--orange-light);
+  margin-top: 2px;
+}
+.search-result-score {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Recipe Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  display: none;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--black2);
+  border: 2px solid var(--orange);
+  border-radius: 20px;
+  max-width: 560px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 32px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 36px; height: 36px;
+  background: rgba(255,107,0,0.15);
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  color: var(--orange);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.modal-section-badge {
+  display: inline-block;
+  background: rgba(255,107,0,0.15);
+  border: 1px solid var(--orange);
+  color: var(--orange-light);
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+.ingredients-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+.ingredients-table th {
+  background: rgba(255,107,0,0.12);
+  color: var(--orange);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  border-bottom: 2px solid var(--border-strong);
+}
+.ingredients-table td {
+  padding: 10px 14px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.ingredients-table tr:hover td { background: rgba(255,107,0,0.05); }
+.ingredients-table td:first-child { font-weight: 600; color: var(--text-primary); }
+.qty-badge {
+  background: rgba(255,107,0,0.15);
+  color: var(--orange-light);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.btn-whatsapp {
+  flex: 1;
+  padding: 12px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-copy {
+  flex: 1;
+  padding: 12px;
+  background: rgba(255,107,0,0.15);
+  color: var(--orange);
+  border: 1px solid var(--orange);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-copy:hover { background: rgba(255,107,0,0.25); }
+
+/* ===== SECTION CARDS ===== */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.section-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--section-radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.section-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--orange-glow));
+}
+.section-card:hover {
+  border-color: var(--orange);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(255,107,0,0.15);
+}
+.section-card-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.section-card-count {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.section-card-count span {
+  color: var(--orange-light);
+  font-weight: 700;
+}
+
+/* ===== ITEMS LIST ===== */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.item-card {
+  background: var(--black3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.item-card:hover {
+  border-color: var(--orange);
+  background: rgba(255,107,0,0.05);
+}
+.item-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+.item-card-ingredients {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ingredient-tag {
+  background: rgba(255,107,0,0.1);
+  color: var(--orange-light);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,107,0,0.2);
+}
+.item-wa-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 30px; height: 30px;
+  background: rgba(37,211,102,0.15);
+  border: 1px solid rgba(37,211,102,0.3);
+  border-radius: 8px;
+  color: #25D366;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.item-wa-btn:hover { background: rgba(37,211,102,0.3); }
+
+/* ===== SECTION HEADER ===== */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.section-back-btn {
+  padding: 8px 16px;
+  background: rgba(255,107,0,0.1);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--orange);
+  cursor: pointer;
+  font-size: 14px;
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 600;
+}
+.section-back-btn:hover { background: rgba(255,107,0,0.2); }
+.section-title-big {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--orange);
+}
+
+/* ===== ANALYTICS ===== */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.metric-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.metric-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--orange);
+  text-shadow: 0 0 20px rgba(255,107,0,0.4);
+  line-height: 1;
+}
+.metric-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+@media(max-width: 768px) { .charts-grid { grid-template-columns: 1fr; } }
+.chart-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--section-radius);
+  padding: 24px;
+}
+.chart-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--orange);
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.ingredient-rank-list { margin-top: 8px; }
+.ingredient-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,107,0,0.08);
+}
+.rank-num {
+  width: 24px; height: 24px;
+  background: rgba(255,107,0,0.15);
+  color: var(--orange);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.rank-bar-wrap { flex: 1; }
+.rank-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.rank-bar-bg {
+  height: 6px;
+  background: rgba(255,107,0,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.rank-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--orange-glow));
+  border-radius: 3px;
+  transition: width 0.8s ease;
+}
+.rank-qty { font-size: 12px; color: var(--orange-light); font-weight: 700; flex-shrink: 0; }
+
+/* ===== CHATBOT ===== */
+.chatbot-wrap {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.chat-messages {
+  background: var(--black3);
+  border: 1px solid var(--border);
+  border-radius: var(--section-radius);
+  min-height: 400px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 20px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.chat-msg {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.chat-msg.bot {
+  background: rgba(255,107,0,0.1);
+  border: 1px solid var(--border);
+  align-self: flex-start;
+  border-radius: 12px 12px 12px 4px;
+}
+.chat-msg.user {
+  background: var(--orange);
+  color: white;
+  align-self: flex-end;
+  border-radius: 12px 12px 4px 12px;
+}
+.chat-msg .bot-label {
+  font-size: 11px;
+  color: var(--orange);
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chat-recipe-card {
+  background: var(--black4);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 8px;
+}
+.chat-recipe-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 8px;
+}
+.chat-ing-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,107,0,0.06);
+  font-size: 13px;
+}
+.chat-ing-name { color: var(--text-secondary); }
+.chat-ing-qty { color: var(--orange-light); font-weight: 700; }
+.chat-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.chat-wa-btn {
+  padding: 7px 14px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  display: flex; align-items: center; gap: 5px;
+}
+.chat-copy-btn {
+  padding: 7px 14px;
+  background: rgba(255,107,0,0.15);
+  color: var(--orange);
+  border: 1px solid var(--orange);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+}
+.chat-input-row {
+  display: flex;
+  gap: 10px;
+}
+.chat-input {
+  flex: 1;
+  padding: 14px 18px;
+  background: var(--black3);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-family: 'Tajawal', sans-serif;
+  outline: none;
+  direction: rtl;
+}
+.chat-input:focus { border-color: var(--orange); }
+.chat-send-btn {
+  padding: 14px 24px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  transition: background 0.2s;
+}
+.chat-send-btn:hover { background: var(--orange-light); }
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: rgba(255,107,0,0.1);
+  border: 1px solid var(--border);
+  border-radius: 12px 12px 12px 4px;
+  width: fit-content;
+  align-self: flex-start;
+}
+.typing-dot {
+  width: 7px; height: 7px;
+  background: var(--orange);
+  border-radius: 50%;
+  animation: blink 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink {
+  0%,80%,100% { opacity: 0.2; }
+  40% { opacity: 1; }
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--black2); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--orange);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-family: 'Tajawal', sans-serif;
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">رسبي مينيو | لبن قطر</div>
+  <div class="header-sub1">إدارة تشغيل قطر</div>
+  <div class="header-sub2">بلال الأنصاري</div>
+  <div class="header-stats">
+    <div class="header-stat">
+      <div class="header-stat-num" id="total-items-num">161</div>
+      <div class="header-stat-label">صنف في المينيو</div>
+    </div>
+    <div class="header-stat">
+      <div class="header-stat-num">18</div>
+      <div class="header-stat-label">قسم</div>
+    </div>
+    <div class="header-stat">
+      <div class="header-stat-num">40+</div>
+      <div class="header-stat-label">خامة مختلفة</div>
+    </div>
+    <div class="header-stat">
+      <div class="header-stat-num">🇶🇦</div>
+      <div class="header-stat-label">قطر</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-bar">
+  <button class="nav-tab active" onclick="switchView('search')">🔍 البحث</button>
+  <button class="nav-tab" onclick="switchView('sections')">📋 الأقسام</button>
+  <button class="nav-tab" onclick="switchView('analytics')">📊 التحليل الشامل</button>
+  <button class="nav-tab" onclick="switchView('chatbot')">🤖 شات بوت ذكي</button>
+</div>
+
+<div class="main">
+
+  <!-- SEARCH VIEW -->
+  <div class="view active" id="view-search">
+    <div class="search-wrap">
+      <input class="search-input" type="text" placeholder="ابحث عن أي صنف... (يدعم البحث الذكي حتى لو في خطأ إملائي)" id="main-search" oninput="handleSearch(this.value)" autocomplete="off">
+      <span class="search-icon">🔍</span>
+      <div class="search-results" id="search-results"></div>
+    </div>
+    <div id="search-featured">
+      <div style="color:var(--text-muted); font-size:14px; margin-bottom:16px;">اكتب اسم الصنف أو مكوناته للبحث الفوري...</div>
+      <div class="section-grid" id="quick-sections"></div>
+    </div>
+  </div>
+
+  <!-- SECTIONS VIEW -->
+  <div class="view" id="view-sections">
+    <div id="sections-overview"></div>
+    <div id="section-detail" style="display:none;"></div>
+  </div>
+
+  <!-- ANALYTICS VIEW -->
+  <div class="view" id="view-analytics">
+    <div class="analytics-grid" id="analytics-metrics"></div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">📊 توزيع الأصناف على الأقسام</div>
+        <div style="position:relative; height:300px;">
+          <canvas id="chart-sections" role="img" aria-label="توزيع الأصناف على الأقسام"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">🧪 أكثر الخامات استخداماً (بالجرام)</div>
+        <div class="ingredient-rank-list" id="ing-rank-list"></div>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <div class="chart-card" style="grid-column: span 2;">
+        <div class="chart-title">📦 تحليل استهلاك الخامات الرئيسية لكل قسم</div>
+        <div style="position:relative; height:340px;">
+          <canvas id="chart-ingredients" role="img" aria-label="تحليل الخامات"></canvas>
+        </div>
+      </div>
+    </div>
+    <div id="section-analysis-cards"></div>
+  </div>
+
+  <!-- CHATBOT VIEW -->
+  <div class="view" id="view-chatbot">
+    <div class="chatbot-wrap">
+      <div style="margin-bottom:16px; color:var(--text-muted); font-size:14px; text-align:center;">
+        اسألني عن أي صنف، مكوناته، كمياته، أو قارن بين الأصناف 🍽️
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg bot">
+          <div class="bot-label">🤖 رسبي بوت</div>
+          أهلاً بيك! 👋 أنا مساعدك الذكي لمينيو رسبي قطر. اسألني عن:<br>
+          • <strong>مكونات أي صنف</strong> - "إيه مكونات الطبطبه؟"<br>
+          • <strong>مقارنة أصناف</strong> - "قارن بين كشري لوتس وكشري نوتيلا"<br>
+          • <strong>البحث بالخامة</strong> - "إيه الأصناف اللي فيها فستق؟"<br>
+          • <strong>إحصائيات القسم</strong> - "كم صنف في قسم القشطوطه؟"
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" type="text" placeholder="اكتب سؤالك هنا..." id="chat-input" onkeydown="if(event.key==='Enter') sendChat()">
+        <button class="chat-send-btn" onclick="sendChat()">إرسال ✉️</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== DATA =====
+const MENU_DATA = {
+  "الارز": [
+    {
+      "name": "رز بلبن ساده",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن + ايس حليب",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 100.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن + لوتس بلجيكى",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 28.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 6.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن + مكسرات",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن بالبيكان و الايس كريم",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "بيكان",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 70.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن + مكسرات + ايس كريم",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن بستاشيو+فستق حلبي",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 6.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن + مكسرات + نوتيلا",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 9.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "الطبطبه",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "بسبوسه",
+          "unit": "قطعه",
+          "qty": 4.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن +روشيه ايطالى",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته روشيه",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 96.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن بالبيكان",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "بيكان",
+          "unit": "جرام",
+          "qty": 120.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "رز ب لبن + مانجا+ ايس كريم",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 175.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 70.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "جريمة بلبن",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 175.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        }
+      ],
+      "section": "الارز"
+    },
+    {
+      "name": "الشكلكليطه رز",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "اوريو",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 11.0
+        }
+      ],
+      "section": "الارز"
+    }
+  ],
+  "الكشري": [
+    {
+      "name": "كشرى كندر بلبن",
+      "ingredients": [
+        {
+          "name": "ارز كشري",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 75.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 7.0
+        }
+      ],
+      "section": "الكشري"
+    },
+    {
+      "name": "كشري لوتس",
+      "ingredients": [
+        {
+          "name": "ارز كشري",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "الكشري"
+    },
+    {
+      "name": "كشري بلبن مانجو",
+      "ingredients": [
+        {
+          "name": "ارز كشري",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 220.0
+        }
+      ],
+      "section": "الكشري"
+    },
+    {
+      "name": "كشري بلبن اوريو نوتيلا",
+      "ingredients": [
+        {
+          "name": "ارز كشري",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "اوريو",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "الكشري"
+    },
+    {
+      "name": "كشري بلبن نوتيلا",
+      "ingredients": [
+        {
+          "name": "ارز كشري",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "شيكولانه  شيبس",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "الكشري"
+    },
+    {
+      "name": "كشري بلبن بستاشيو",
+      "ingredients": [
+        {
+          "name": "ارز كشري",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "الكشري"
+    },
+    {
+      "name": "كشري بلبن بستاشيو لوتس",
+      "ingredients": [
+        {
+          "name": "ارز كشري",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 12.0
+        }
+      ],
+      "section": "الكشري"
+    },
+    {
+      "name": "كشري بلبن بيكان",
+      "ingredients": [
+        {
+          "name": "ارز كشري",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "بيكان",
+          "unit": "جرام",
+          "qty": 150.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 0
+        }
+      ],
+      "section": "الكشري"
+    }
+  ],
+  "القشطوطه": [
+    {
+      "name": "قشطوطة رز ب لبن ساده",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة رز ب لبن + مكسرات",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة رز ب لبن + مانجا",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 230.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "طبق الدلع",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "موز",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 75.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة رز ب لبن + لوتس",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 8.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 35.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "سوبر الملوك",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 8.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "نوتيلا فوبيا",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "شيكولانه شيبس",
+          "unit": "جرام",
+          "qty": 15.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 12.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "الفيريرو الايطالى سوبر",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته روشيه",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 9.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة الشبح",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 8.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة قشطة بالبيكان",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "بيكان",
+          "unit": "جرام",
+          "qty": 120.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة بالبيكان و الايس كريم",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "بيكان",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 7.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "سوبر لوكس قشطوطة",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "شيكولانه شيبس",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 14.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة قشطة",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة مكسرات",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة مانجا زبده قطع",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 220.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "طبق الملوك",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 7.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 45.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة لوتس",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 7.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 35.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة كراميل",
+      "ingredients": [
+        {
+          "name": "قشطوطه كراميل",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "طبق السعادة",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "شيكولاته روشيه",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 6.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة قشطة و نوتيلا ايطالى",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "شيكولانه شيبس",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "الشكلكليطه قشطوطه",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "اوريو",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 14.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "العويسيه قشطوطه",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 230.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 70.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "الفستقيه قشطوطه",
+      "ingredients": [
+        {
+          "name": "قشطوطه ارز",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 8.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 70.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطة كيندر مكسرات",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 30.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطه شيكولاته ساده",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته  دارك",
+          "unit": "جرام",
+          "qty": 100.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطه شيكولاته كرانشى",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته دارك",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "بودر  كرانشي",
+          "unit": "جرام",
+          "qty": 20.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قشطوطه  كرانشى  مكسرات",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته دارك",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "بودر  كرانشي",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 30.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قنبله دبى ساده",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 75.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 75.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 3.0
+        }
+      ],
+      "section": "القشطوطه"
+    },
+    {
+      "name": "قنبله دبى بندق",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "خلطه كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 75.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 75.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "بندق مقشر",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 3.0
+        }
+      ],
+      "section": "القشطوطه"
+    }
+  ],
+  "البمبوظه": [
+    {
+      "name": "علبه بمبوظه ساده صغيره",
+      "ingredients": [
+        {
+          "name": "موز",
+          "unit": "جرام",
+          "qty": 73.0
+        },
+        {
+          "name": "تفاح",
+          "unit": "جرام",
+          "qty": 44.0
+        },
+        {
+          "name": "عصير مانجو",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "كريمه البمبوزه",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "عصير مانجو",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 30.0
+        }
+      ],
+      "section": "البمبوظه"
+    },
+    {
+      "name": "علبه بمبوظه ساده  كبيره",
+      "ingredients": [
+        {
+          "name": "موز",
+          "unit": "جرام",
+          "qty": 170.0
+        },
+        {
+          "name": "تفاح",
+          "unit": "جرام",
+          "qty": 88.0
+        },
+        {
+          "name": "عصير مانجو",
+          "unit": "جرام",
+          "qty": 200.0
+        },
+        {
+          "name": "كريمه البمبوزه",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "عصير مانجو",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "البمبوظه"
+    }
+  ],
+  "الاضافات": [
+    {
+      "name": "ايس كريم",
+      "ingredients": [],
+      "section": "الاضافات"
+    },
+    {
+      "name": "مكسرات",
+      "ingredients": [
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "نوتيلا",
+      "ingredients": [
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 7.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "قشطه",
+      "ingredients": [],
+      "section": "الاضافات"
+    },
+    {
+      "name": "بسبوسه",
+      "ingredients": [],
+      "section": "الاضافات"
+    },
+    {
+      "name": "بودر لوتس",
+      "ingredients": [],
+      "section": "الاضافات"
+    },
+    {
+      "name": "صوص لوتس",
+      "ingredients": [
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "مانجو",
+      "ingredients": [
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 165.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "فسدق حلبى",
+      "ingredients": [
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "صوص بستاشيو",
+      "ingredients": [
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "فراولة",
+      "ingredients": [
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 50.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "موز",
+      "ingredients": [],
+      "section": "الاضافات"
+    },
+    {
+      "name": "اضافه الكيندر",
+      "ingredients": [
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 3.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "اضافه اوريو",
+      "ingredients": [
+        {
+          "name": "اوريو",
+          "unit": "جرام",
+          "qty": 40.0
+        }
+      ],
+      "section": "الاضافات"
+    },
+    {
+      "name": "اضافه صوص روشية",
+      "ingredients": [
+        {
+          "name": "شيكولاته روشيه",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "الاضافات"
+    }
+  ],
+  "الدو باغي": [
+    {
+      "name": "دو باغي نوتيلا",
+      "ingredients": [
+        {
+          "name": "قطعة دي باغي",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 85.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "كريمة باستري",
+          "unit": "جرام",
+          "qty": 140.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 80.0
+        }
+      ],
+      "section": "الدو باغي"
+    },
+    {
+      "name": "دو باغي كيندر",
+      "ingredients": [
+        {
+          "name": "قطعة دي باغي",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 85.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "كريمة باستري",
+          "unit": "جرام",
+          "qty": 140.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 8.0
+        }
+      ],
+      "section": "الدو باغي"
+    },
+    {
+      "name": "دو باغي سوبر لوكس",
+      "ingredients": [
+        {
+          "name": "قطعة دي باغي",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 85.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "كريمة باستري",
+          "unit": "جرام",
+          "qty": 140.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "الدو باغي"
+    },
+    {
+      "name": "دو باغي بستاشيو",
+      "ingredients": [
+        {
+          "name": "قطعة دي باغي",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 85.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "كريمة باستري",
+          "unit": "جرام",
+          "qty": 140.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 80.0
+        }
+      ],
+      "section": "الدو باغي"
+    },
+    {
+      "name": "دو باغي نوتيلا كبير",
+      "ingredients": [
+        {
+          "name": "قطعة دي باغي",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 250.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 200.0
+        }
+      ],
+      "section": "الدو باغي"
+    },
+    {
+      "name": "دو باغي كيندر كبير",
+      "ingredients": [
+        {
+          "name": "قطعة دي باغي",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 250.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 200.0
+        }
+      ],
+      "section": "الدو باغي"
+    },
+    {
+      "name": "دو باغي سوبر لوكس كبير",
+      "ingredients": [
+        {
+          "name": "قطعة دي باغي",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 250.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 200.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 20.0
+        }
+      ],
+      "section": "الدو باغي"
+    },
+    {
+      "name": "دو باغي بستاشيو كبير",
+      "ingredients": [
+        {
+          "name": "قطعة دي باغي",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 250.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 200.0
+        }
+      ],
+      "section": "الدو باغي"
+    }
+  ],
+  "الهوبا تيتو": [
+    {
+      "name": "هوبا تيتو مامبو مانجو",
+      "ingredients": [
+        {
+          "name": "هوبا تيتو مامبو",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 180.0
+        }
+      ],
+      "section": "الهوبا تيتو"
+    },
+    {
+      "name": "هوبا تيتو مامبو نوتيلا",
+      "ingredients": [
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "الهوبا تيتو"
+    },
+    {
+      "name": "هوبا تيتو مامبو بستاشيو",
+      "ingredients": [
+        {
+          "name": "هوبا تيتو مامبو",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 3.0
+        }
+      ],
+      "section": "الهوبا تيتو"
+    },
+    {
+      "name": "هوبا تيتو مامبو كيندر",
+      "ingredients": [
+        {
+          "name": "هوبا تيتو مامبو",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 3.0
+        }
+      ],
+      "section": "الهوبا تيتو"
+    }
+  ],
+  "الفتاكه": [
+    {
+      "name": "فتاكه ساده",
+      "ingredients": [],
+      "section": "الفتاكه"
+    },
+    {
+      "name": "فتاكه نوتيلا بستاشيو",
+      "ingredients": [
+        {
+          "name": "فتاكه ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "الفتاكه"
+    },
+    {
+      "name": "فتاكه كيندر",
+      "ingredients": [
+        {
+          "name": "فتاكه ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "الفتاكه"
+    },
+    {
+      "name": "فتاكه نوتيلا",
+      "ingredients": [
+        {
+          "name": "فتاكه ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "الفتاكه"
+    }
+  ],
+  "العصير": [
+    {
+      "name": "عصير مانجو وسط",
+      "ingredients": [
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 190.0
+        },
+        {
+          "name": "مياة",
+          "unit": "جرام",
+          "qty": 200.0
+        },
+        {
+          "name": "سكر خرز",
+          "unit": "جرام",
+          "qty": 70.0
+        }
+      ],
+      "section": "العصير"
+    },
+    {
+      "name": "عصير مانجو صغير",
+      "ingredients": [
+        {
+          "name": "مياة",
+          "unit": "جرام",
+          "qty": 170.0
+        },
+        {
+          "name": "سكر خرز",
+          "unit": "جرام",
+          "qty": 65.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 150.0
+        }
+      ],
+      "section": "العصير"
+    },
+    {
+      "name": "عصير مانجو حليب",
+      "ingredients": [
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 190.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "مياة",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "سكر خرز",
+          "unit": "جرام",
+          "qty": 70.0
+        }
+      ],
+      "section": "العصير"
+    },
+    {
+      "name": "عصير فراولة حليب",
+      "ingredients": [
+        {
+          "name": "فراولة مجمدة",
+          "unit": "جرام",
+          "qty": 250.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "مياه",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "سكر خرز",
+          "unit": "جرام",
+          "qty": 75.0
+        }
+      ],
+      "section": "العصير"
+    }
+  ],
+  "السلانكاتيه": [
+    {
+      "name": "سلانكتيه نيوتيلا",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "السلانكاتيه"
+    },
+    {
+      "name": "سلانكتيه لوتس",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "السلانكاتيه"
+    },
+    {
+      "name": "سلانكتيه اوريو نيوتيلا",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "اوريو",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 17.0
+        }
+      ],
+      "section": "السلانكاتيه"
+    },
+    {
+      "name": "سلانكتيه باستاشيو لوتس",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "السلانكاتيه"
+    },
+    {
+      "name": "سلانكتيه كيندر",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "بلجيكي شيبس",
+          "unit": "جرام",
+          "qty": 15.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "السلانكاتيه"
+    },
+    {
+      "name": "سلانكتيه بستاشيو",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "السلانكاتيه"
+    },
+    {
+      "name": "سلانكتيه مانجو",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 250.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        }
+      ],
+      "section": "السلانكاتيه"
+    },
+    {
+      "name": "سلانكتيه بيكان",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "بيكان",
+          "unit": "جرام",
+          "qty": 150.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 0
+        }
+      ],
+      "section": "السلانكاتيه"
+    },
+    {
+      "name": "سلانكتيه روشيه",
+      "ingredients": [
+        {
+          "name": "سلانكتيه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته روشيه",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "زيت",
+          "unit": "كيلو جرام",
+          "qty": 96.0
+        }
+      ],
+      "section": "السلانكاتيه"
+    }
+  ],
+  "الكريب": [
+    {
+      "name": "شوكو كريب",
+      "ingredients": [
+        {
+          "name": "بيض",
+          "unit": "جرام",
+          "qty": 28.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 94.0
+        },
+        {
+          "name": "زبدة",
+          "unit": "جرام",
+          "qty": 12.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 180.0
+        },
+        {
+          "name": "شيكولاته بيضا",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 27.0
+        },
+        {
+          "name": "دقيق",
+          "unit": "جرام",
+          "qty": 59.0
+        },
+        {
+          "name": "سبراي وافل",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "ملح",
+          "unit": "جرام",
+          "qty": 5.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 34.0
+        },
+        {
+          "name": "فانيليا",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "الكريب"
+    },
+    {
+      "name": "ايس شوكو كريب",
+      "ingredients": [
+        {
+          "name": "ملح",
+          "unit": "جرام",
+          "qty": 5.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 34.0
+        },
+        {
+          "name": "فانيليا",
+          "unit": "جرام",
+          "qty": 5.0
+        },
+        {
+          "name": "بيض",
+          "unit": "جرام",
+          "qty": 28.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 93.0
+        },
+        {
+          "name": "زبدة",
+          "unit": "جرام",
+          "qty": 12.0
+        },
+        {
+          "name": "دقيق",
+          "unit": "جرام",
+          "qty": 59.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "شيكولاته  بيضا",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 15.0
+        },
+        {
+          "name": "سبراي وافل",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "اوريو",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "الكريب"
+    },
+    {
+      "name": "اوريو شيكولاته مكسرات",
+      "ingredients": [
+        {
+          "name": "بيض",
+          "unit": "جرام",
+          "qty": 28.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 94.0
+        },
+        {
+          "name": "زبدة",
+          "unit": "جرام",
+          "qty": 12.0
+        },
+        {
+          "name": "دقيق",
+          "unit": "جرام",
+          "qty": 59.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 180.0
+        },
+        {
+          "name": "شيكولاته بيضا",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 27.0
+        },
+        {
+          "name": "اوريو",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "سبراي وافل",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "ملح",
+          "unit": "جرام",
+          "qty": 5.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 34.0
+        },
+        {
+          "name": "فانيليا",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "الكريب"
+    },
+    {
+      "name": "كريب دبى",
+      "ingredients": [
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 200.0
+        },
+        {
+          "name": "شيكولاته بيضا",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "شيكولاته  دارك",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "بيض",
+          "unit": "جرام",
+          "qty": 28.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 94.0
+        },
+        {
+          "name": "زبدة",
+          "unit": "جرام",
+          "qty": 12.0
+        },
+        {
+          "name": "دقيق",
+          "unit": "جرام",
+          "qty": 59.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "سبراي وافل",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "ملح",
+          "unit": "جرام",
+          "qty": 5.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 34.0
+        },
+        {
+          "name": "فانيليا",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "الكريب"
+    },
+    {
+      "name": "كريب ماجنم",
+      "ingredients": [
+        {
+          "name": "بيض",
+          "unit": "جرام",
+          "qty": 28.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 94.0
+        },
+        {
+          "name": "زبدة",
+          "unit": "جرام",
+          "qty": 12.0
+        },
+        {
+          "name": "دقيق",
+          "unit": "جرام",
+          "qty": 59.0
+        },
+        {
+          "name": "ملح",
+          "unit": "جرام",
+          "qty": 5.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 34.0
+        },
+        {
+          "name": "فانيليا",
+          "unit": "جرام",
+          "qty": 5.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "كيكه الفادج تصنيع",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "سبراي وافل",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 16.0
+        }
+      ],
+      "section": "الكريب"
+    },
+    {
+      "name": "كريب بومباستيك",
+      "ingredients": [
+        {
+          "name": "بيض",
+          "unit": "جرام",
+          "qty": 6.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 81.0
+        },
+        {
+          "name": "زبدة",
+          "unit": "جرام",
+          "qty": 4.0
+        },
+        {
+          "name": "دقيق",
+          "unit": "جرام",
+          "qty": 75.0
+        },
+        {
+          "name": "ملح",
+          "unit": "جرام",
+          "qty": 2.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 12.0
+        },
+        {
+          "name": "فانليا",
+          "unit": "جرام",
+          "qty": 1.0
+        },
+        {
+          "name": "مياة",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "كاكاو",
+          "unit": "جرام",
+          "qty": 7.0
+        },
+        {
+          "name": "شيكولانه شيبس",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "قطعة هوهوز",
+          "unit": "عدد",
+          "qty": 2.0
+        },
+        {
+          "name": "كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 20.0
+        }
+      ],
+      "section": "الكريب"
+    }
+  ],
+  "ام علي": [
+    {
+      "name": "ام على ساده",
+      "ingredients": [
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 150.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 50.0
+        }
+      ],
+      "section": "ام علي"
+    },
+    {
+      "name": "ام على + مكسرات",
+      "ingredients": [
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 150.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 20.0
+        }
+      ],
+      "section": "ام علي"
+    },
+    {
+      "name": "ام على مكسرات ونوتيلا",
+      "ingredients": [
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 150.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 6.0
+        }
+      ],
+      "section": "ام علي"
+    },
+    {
+      "name": "ام علي بلجيكي",
+      "ingredients": [
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "لبن",
+          "unit": "جرام",
+          "qty": 150.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 3.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 30.0
+        }
+      ],
+      "section": "ام علي"
+    }
+  ],
+  "الامباليه": [
+    {
+      "name": "الامباليه مانجو",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 230.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه فراوله",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 80.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه موز",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "موز",
+          "unit": "جرام",
+          "qty": 120.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه فراوله و موز",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 75.0
+        },
+        {
+          "name": "موز",
+          "unit": "جرام",
+          "qty": 0.1
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه شيكولاته بندق",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 12.0
+        },
+        {
+          "name": "شيكولانه شيبس",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه لوتس",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "بودر لوتس",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 8.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه روشيه",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته روشيه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 7.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه بيكان",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "بيكان",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه بيستاشيو",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 8.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه اوريو",
+      "ingredients": [
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "اوريو",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 80.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه كيندر",
+      "ingredients": [
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 8.0
+        },
+        {
+          "name": "شيكولانه شيبس",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "الامباليه"
+    },
+    {
+      "name": "الامباليه مكسرات",
+      "ingredients": [
+        {
+          "name": "الامباليه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "مكسرات مشكلة",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "الامباليه"
+    }
+  ],
+  "اللؤة": [
+    {
+      "name": "اللؤة بستاشيو",
+      "ingredients": [
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 170.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "اللؤة"
+    },
+    {
+      "name": "اللؤة لوتس",
+      "ingredients": [
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 170.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "اللؤة"
+    },
+    {
+      "name": "اللؤة مانجو",
+      "ingredients": [
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 170.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 1.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 165.0
+        }
+      ],
+      "section": "اللؤة"
+    },
+    {
+      "name": "اللؤة كيندر",
+      "ingredients": [
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 170.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "اللؤة"
+    },
+    {
+      "name": "اللؤة نوتيلا",
+      "ingredients": [
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 170.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "اللؤة"
+    },
+    {
+      "name": "اللؤة",
+      "ingredients": [
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 170.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 1.0
+        }
+      ],
+      "section": "اللؤة"
+    }
+  ],
+  "الايس كريم والجيلاتو": [
+    {
+      "name": "كوب ايس كريم 1بوله",
+      "ingredients": [
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 130.0
+        }
+      ],
+      "section": "الايس كريم والجيلاتو"
+    },
+    {
+      "name": "كوب ايس كريم 2 بولة",
+      "ingredients": [
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 230.0
+        }
+      ],
+      "section": "الايس كريم والجيلاتو"
+    },
+    {
+      "name": "ايس شيكولاته روما",
+      "ingredients": [
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 30.0
+        }
+      ],
+      "section": "الايس كريم والجيلاتو"
+    },
+    {
+      "name": "ايس فسدق روما",
+      "ingredients": [
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 30.0
+        }
+      ],
+      "section": "الايس كريم والجيلاتو"
+    },
+    {
+      "name": "ايس سنيكرز روما",
+      "ingredients": [
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 30.0
+        }
+      ],
+      "section": "الايس كريم والجيلاتو"
+    },
+    {
+      "name": "ايس بندق روما",
+      "ingredients": [
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 15.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "الايس كريم والجيلاتو"
+    },
+    {
+      "name": "ايس بيكان روما",
+      "ingredients": [
+        {
+          "name": "بيكان",
+          "unit": "جرام",
+          "qty": 30.0
+        }
+      ],
+      "section": "الايس كريم والجيلاتو"
+    }
+  ],
+  "الهبه": [
+    {
+      "name": "فادج  الصغير شيكولاته",
+      "ingredients": [
+        {
+          "name": "فادج كيك الصغير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته  دارك",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 2.0
+        }
+      ],
+      "section": "الهبه"
+    },
+    {
+      "name": "فادج كيك الصغير كيندر",
+      "ingredients": [
+        {
+          "name": "فادج كيك الصغير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 12.0
+        }
+      ],
+      "section": "الهبه"
+    },
+    {
+      "name": "فادج  شيكولاته بالبندق",
+      "ingredients": [
+        {
+          "name": "فادج كيك الصغير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته دارك",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "بندق مقشر",
+          "unit": "جرام",
+          "qty": 20.0
+        }
+      ],
+      "section": "الهبه"
+    },
+    {
+      "name": "فادج الكبير شيكولاته",
+      "ingredients": [
+        {
+          "name": "شيكولاته  دارك",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 4.0
+        }
+      ],
+      "section": "الهبه"
+    },
+    {
+      "name": "فادج  الكبير كيندر",
+      "ingredients": [
+        {
+          "name": "فادج كيك  كبير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 145.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 18.0
+        }
+      ],
+      "section": "الهبه"
+    },
+    {
+      "name": "فادج شيكولاته بندق",
+      "ingredients": [
+        {
+          "name": "فادج كيك  كبير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته دارك",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "بندق مقشر",
+          "unit": "جرام",
+          "qty": 40.0
+        }
+      ],
+      "section": "الهبه"
+    }
+  ],
+  "عفاريت الاسفلت": [
+    {
+      "name": "قشطوطة وكشري نوتيلا",
+      "ingredients": [
+        {
+          "name": "قشطوطه قشطه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كشري صغير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 70.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 290.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 90.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        },
+        {
+          "name": "شيكولانه  شيبس",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "عفاريت الاسفلت"
+    },
+    {
+      "name": "اللؤة+ارز مانجو",
+      "ingredients": [
+        {
+          "name": "رز ب لبن ساده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "خليط كريم باستري بودر",
+          "unit": "جرام",
+          "qty": 120.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 85.0
+        },
+        {
+          "name": "ملفيه",
+          "unit": "جرام",
+          "qty": 45.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 230.0
+        },
+        {
+          "name": "سكر بدره",
+          "unit": "جرام",
+          "qty": 5.0
+        }
+      ],
+      "section": "عفاريت الاسفلت"
+    },
+    {
+      "name": "هبة +قشطوطة كراميل",
+      "ingredients": [
+        {
+          "name": "هبة شيكولاتة صغير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته كوينز دارك",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "قشطوطه كراميل",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "عفاريت الاسفلت"
+    },
+    {
+      "name": "هبة +كشري مانجو",
+      "ingredients": [
+        {
+          "name": "هبة شيكولاتة صغير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "شيكولاته كوينز دارك",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "كشري صغير",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "جلاش محمر خام",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "كريمه",
+          "unit": "جرام",
+          "qty": 40.0
+        },
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 120.0
+        }
+      ],
+      "section": "عفاريت الاسفلت"
+    }
+  ],
+  "العناصر الجديده": [
+    {
+      "name": "السبيكة",
+      "ingredients": [
+        {
+          "name": "قطعة سبيكة بالعلبة",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "سكر خرز",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "فروليتا دبى",
+      "ingredients": [
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "كنافة محمره خام",
+          "unit": "جرام",
+          "qty": 35.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "فستق حلبي",
+          "unit": "جرام",
+          "qty": 20.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 55.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 14.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "المتكندرة صغيرة",
+      "ingredients": [
+        {
+          "name": "المتكندرة",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 62.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 8.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "المتكندرة كبيرة",
+      "ingredients": [
+        {
+          "name": "المتكندرة",
+          "unit": "عدد",
+          "qty": 2.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 160.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "كريم دى لا كريم دبى",
+      "ingredients": [
+        {
+          "name": "كريم دى لا كريم",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "خلطه كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 130.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 9.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "لندن شورت كيك",
+      "ingredients": [],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "ليزي كات صغيرة",
+      "ingredients": [
+        {
+          "name": "شوكو بوبس",
+          "unit": "جرام",
+          "qty": 45.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "ليزي كات كبيرة",
+      "ingredients": [
+        {
+          "name": "شوكو بوبس",
+          "unit": "جرام",
+          "qty": 80.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "الريمونتدا",
+      "ingredients": [
+        {
+          "name": "مانجه قطع",
+          "unit": "جرام",
+          "qty": 180.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "دباديبو صغير",
+      "ingredients": [
+        {
+          "name": "قطعه دباديبو",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص كيندر",
+          "unit": "جرام",
+          "qty": 7.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 7.0
+        },
+        {
+          "name": "صوص لوتس",
+          "unit": "جرام",
+          "qty": 7.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 7.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "شوكو برجر",
+      "ingredients": [
+        {
+          "name": "الاسبونش قاعده",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 30.0
+        },
+        {
+          "name": "رسبى برونز كيك",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "خلطه كنافه بالبستاشيو",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "موس بستاشيو",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "الاسبونش  قمه",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 100.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "الفزعة شيكولا صغير",
+      "ingredients": [
+        {
+          "name": "الفزعة شيكولاتة صغيرة",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "فيوتين",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "الفزعة شيكولا كبير",
+      "ingredients": [
+        {
+          "name": "فيوتين",
+          "unit": "جرام",
+          "qty": 80.0
+        },
+        {
+          "name": "الفزعة شيكولاتة كبيرة",
+          "unit": "عدد",
+          "qty": 1.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "اضافة نوتيلا للفزعة",
+      "ingredients": [
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 60.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "خالتي ماتيلدا كبيرة",
+      "ingredients": [
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 175.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 20.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "خالتي ماتيلدا صغيرة",
+      "ingredients": [
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 85.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 10.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "الكشخة",
+      "ingredients": [
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "فراوله",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "شيكولاته كوينز دارك",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "شيكولاته كوينز بيضا",
+          "unit": "جرام",
+          "qty": 25.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "الكشخة ايس",
+      "ingredients": [
+        {
+          "name": "الكشخة",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 50.0
+        },
+        {
+          "name": "ايس كريم",
+          "unit": "جرام",
+          "qty": 60.0
+        },
+        {
+          "name": "شيكولاته كوينز دارك",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "شيكولاته كوينز بيضا",
+          "unit": "جرام",
+          "qty": 25.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    },
+    {
+      "name": "تشيز بومب",
+      "ingredients": [
+        {
+          "name": "تشيز بومب تصنيع",
+          "unit": "عدد",
+          "qty": 1.0
+        },
+        {
+          "name": "نوتيلا",
+          "unit": "جرام",
+          "qty": 100.0
+        },
+        {
+          "name": "صوص بستاشيو",
+          "unit": "جرام",
+          "qty": 25.0
+        },
+        {
+          "name": "زيت",
+          "unit": "جرام",
+          "qty": 15.0
+        }
+      ],
+      "section": "العناصر الجديده"
+    }
+  ]
+};
+
+// ===== FLATTEN DATA =====
+const ALL_ITEMS = [];
+for(const [section, items] of Object.entries(MENU_DATA)) {
+  for(const item of items) {
+    ALL_ITEMS.push({...item, section});
+  }
+}
+
+const SECTIONS = Object.keys(MENU_DATA);
+const SECTION_EMOJIS = {
+  'الارز':'🍚','الكشري':'🫙','القشطوطه':'🍯','البمبوظه':'🎁','الاضافات':'✨',
+  'الدو باغي':'🥐','الهوبا تيتو':'🌮','الفتاكه':'🍪','العصير':'🥤',
+  'السلانكاتيه':'🧇','الكريب':'🥞','ام علي':'🍮','الامباليه':'🍧',
+  'اللؤة':'🎂','الايس كريم والجيلاتو':'🍦','الهبه':'🍰',
+  'عفاريت الاسفلت':'💀','العناصر الجديده':'🌟'
+};
+
+// ===== FUZZY SEARCH =====
+function levenshtein(a, b) {
+  if(!a.length) return b.length;
+  if(!b.length) return a.length;
+  const m = Array.from({length:a.length+1}, (_,i)=>i);
+  for(let j=1;j<=b.length;j++) {
+    let prev=j;
+    for(let i=1;i<=a.length;i++) {
+      const val = m[i-1]+(a[i-1]!==b[j-1]?1:0);
+      const temp=Math.min(prev+1,m[i]+1,val);
+      m[i-1]=prev; prev=temp;
+    }
+    m[a.length]=prev;
+  }
+  return m[a.length];
+}
+
+function fuzzyScore(query, text) {
+  query = query.trim().toLowerCase();
+  text = text.toLowerCase();
+  if(!query) return 0;
+  if(text.includes(query)) return 100;
+  const words = query.split(' ');
+  let score = 0;
+  for(const w of words) {
+    if(text.includes(w)) score += 60;
+    else {
+      const dist = levenshtein(w, text.substring(0, Math.min(text.length, w.length+4)));
+      if(dist <= 2) score += 50 - dist*10;
+      else if(dist <= 3) score += 30;
+    }
+  }
+  return score;
+}
+
+function searchItems(query) {
+  if(!query || query.length < 1) return [];
+  const results = [];
+  for(const item of ALL_ITEMS) {
+    let score = fuzzyScore(query, item.name);
+    for(const ing of item.ingredients) {
+      const is = fuzzyScore(query, ing.name);
+      if(is > score) score = is * 0.8;
+    }
+    if(score > 20) results.push({...item, score});
+  }
+  return results.sort((a,b)=>b.score-a.score).slice(0,12);
+}
+
+// ===== SEARCH UI =====
+function handleSearch(q) {
+  const resultsEl = document.getElementById('search-results');
+  const featured = document.getElementById('search-featured');
+  if(!q.trim()) {
+    resultsEl.style.display='none';
+    featured.style.display='block';
+    return;
+  }
+  featured.style.display='none';
+  const results = searchItems(q);
+  if(!results.length) {
+    resultsEl.style.display='block';
+    resultsEl.innerHTML='<div style="padding:16px;color:var(--text-muted);text-align:center">لم أجد نتائج مطابقة، جرّب كلمة أخرى</div>';
+    return;
+  }
+  resultsEl.style.display='block';
+  resultsEl.innerHTML = results.map(r => `
+    <div class="search-result-item" onclick="openItemModal('${r.name.replace(/'/g,"\\'")}','${r.section}')">
+      <div class="search-result-name">${r.name}</div>
+      <div class="search-result-section">${SECTION_EMOJIS[r.section]||'🍽️'} دنيا ${r.section}</div>
+      <div class="search-result-score">${r.ingredients.length} مكون · تطابق ${Math.round(r.score)}%</div>
+    </div>
+  `).join('');
+}
+
+// ===== MODAL =====
+function openItemModal(itemName, section) {
+  const item = ALL_ITEMS.find(i=>i.name===itemName && i.section===section) 
+             || ALL_ITEMS.find(i=>i.name===itemName);
+  if(!item) return;
+  const modal = document.getElementById('modal');
+  const mc = document.getElementById('modal-content');
+  const recipeText = formatRecipeText(item);
+  mc.innerHTML = `
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-title">${item.name}</div>
+    <div class="modal-section-badge">${SECTION_EMOJIS[item.section]||'🍽️'} دنيا ${item.section}</div>
+    <table class="ingredients-table">
+      <thead><tr><th>المكون</th><th>الكمية</th><th>الوحدة</th></tr></thead>
+      <tbody>${item.ingredients.map(ing=>`
+        <tr>
+          <td>${ing.name}</td>
+          <td><span class="qty-badge">${ing.qty > 0 ? ing.qty : '—'}</span></td>
+          <td>${ing.unit||''}</td>
+        </tr>
+      `).join('')}</tbody>
+    </table>
+    <div class="modal-actions">
+      <button class="btn-whatsapp" onclick="shareWhatsApp('${encodeURIComponent(recipeText)}')">📲 شارك واتساب</button>
+      <button class="btn-copy" onclick="copyText('${encodeURIComponent(recipeText)}')">📋 نسخ النص</button>
+    </div>
+  `;
+  modal.classList.add('open');
+}
+
+function formatRecipeText(item) {
+  let txt = `🍽️ *${item.name}*\n📂 القسم: دنيا ${item.section}\n\n📝 المكونات:\n`;
+  for(const ing of item.ingredients) {
+    txt += `• ${ing.name}: ${ing.qty > 0 ? ing.qty + ' ' + (ing.unit||'') : '—'}\n`;
+  }
+  txt += '\n🏷️ رسبي | لبن قطر';
+  return txt;
+}
+
+function shareWhatsApp(encodedText) {
+  window.open('https://wa.me/?text=' + encodedText, '_blank');
+}
+function copyText(encodedText) {
+  navigator.clipboard.writeText(decodeURIComponent(encodedText)).then(()=>showToast('تم النسخ ✅'));
+}
+function closeModal(e) {
+  if(e.target === document.getElementById('modal'))
+    document.getElementById('modal').classList.remove('open');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ===== SECTIONS VIEW =====
+function initSections() {
+  const overview = document.getElementById('sections-overview');
+  overview.innerHTML = `
+    <div style="margin-bottom:20px; font-size:20px; font-weight:700; color:var(--text-secondary)">اختر قسماً لعرض أصنافه 📋</div>
+    <div class="section-grid">
+      ${SECTIONS.map(sec => `
+        <div class="section-card" onclick="showSectionDetail('${sec}')">
+          <div class="section-card-title">${SECTION_EMOJIS[sec]||'🍽️'} دنيا ${sec}</div>
+          <div class="section-card-count"><span>${MENU_DATA[sec].length}</span> صنف</div>
+          <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:4px;">
+            ${MENU_DATA[sec].slice(0,3).map(i=>`<span style="font-size:11px;color:var(--text-muted)">• ${i.name}</span>`).join('')}
+            ${MENU_DATA[sec].length > 3 ? `<span style="font-size:11px;color:var(--orange)">+${MENU_DATA[sec].length-3} أخرى</span>` : ''}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function showSectionDetail(section) {
+  const items = MENU_DATA[section];
+  const detail = document.getElementById('section-detail');
+  const overview = document.getElementById('sections-overview');
+  overview.style.display='none';
+  detail.style.display='block';
+  detail.innerHTML = `
+    <div class="section-header">
+      <button class="section-back-btn" onclick="backToSections()">← رجوع</button>
+      <div class="section-title-big">${SECTION_EMOJIS[section]||'🍽️'} دنيا ${section}</div>
+      <span style="color:var(--text-muted); font-size:14px;">${items.length} صنف</span>
+    </div>
+    <div class="items-grid">
+      ${items.map(item => `
+        <div class="item-card" onclick="openItemModal('${item.name.replace(/'/g,"\\'")}','${section}')">
+          <div class="item-card-name">${item.name}</div>
+          <div class="item-card-ingredients">
+            ${item.ingredients.slice(0,4).map(i=>`<span class="ingredient-tag">${i.name}</span>`).join('')}
+            ${item.ingredients.length > 4 ? `<span class="ingredient-tag">+${item.ingredients.length-4}</span>` : ''}
+          </div>
+          <button class="item-wa-btn" onclick="event.stopPropagation(); shareItemWhatsApp('${item.name.replace(/'/g,"\\'")}','${section}')">📲</button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+function shareItemWhatsApp(name, section) {
+  const item = ALL_ITEMS.find(i=>i.name===name && i.section===section);
+  if(item) shareWhatsApp(encodeURIComponent(formatRecipeText(item)));
+}
+function backToSections() {
+  document.getElementById('sections-overview').style.display='block';
+  document.getElementById('section-detail').style.display='none';
+}
+
+// ===== ANALYTICS =====
+function initAnalytics() {
+  // Metrics
+  const ingUsage = {};
+  for(const item of ALL_ITEMS) {
+    for(const ing of item.ingredients) {
+      ingUsage[ing.name] = (ingUsage[ing.name]||0) + ing.qty;
+    }
+  }
+  const topIng = Object.entries(ingUsage).sort((a,b)=>b[1]-a[1]);
+  const maxIng = topIng[0][1];
+
+  document.getElementById('analytics-metrics').innerHTML = `
+    <div class="metric-card"><div class="metric-value">161</div><div class="metric-label">إجمالي الأصناف</div></div>
+    <div class="metric-card"><div class="metric-value">18</div><div class="metric-label">قسم في المينيو</div></div>
+    <div class="metric-card"><div class="metric-value">${Object.keys(ingUsage).length}</div><div class="metric-label">خامة مختلفة</div></div>
+    <div class="metric-card"><div class="metric-value">${MENU_DATA['القشطوطه'].length}</div><div class="metric-label">أكبر قسم (القشطوطه)</div></div>
+    <div class="metric-card"><div class="metric-value">${Math.round(topIng[0][1])}g</div><div class="metric-label">أكثر خامة (مانجو)</div></div>
+    <div class="metric-card"><div class="metric-value">${Math.round(ALL_ITEMS.reduce((s,i)=>s+i.ingredients.length,0)/ALL_ITEMS.length*10)/10}</div><div class="metric-label">متوسط مكونات/صنف</div></div>
+  `;
+
+  // Sections chart
+  const sectionsCtx = document.getElementById('chart-sections').getContext('2d');
+  const orangeShades = SECTIONS.map((_,i) => `hsla(${25+i*2}, 100%, ${40+i*1.5}%, 0.85)`);
+  new Chart(sectionsCtx, {
+    type: 'doughnut',
+    data: {
+      labels: SECTIONS.map(s=>`دنيا ${s}`),
+      datasets: [{
+        data: SECTIONS.map(s=>MENU_DATA[s].length),
+        backgroundColor: orangeShades,
+        borderColor: '#111',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.label}: ${ctx.raw} صنف`
+          }
+        }
+      }
+    }
+  });
+
+  // Ingredients rank
+  const rankList = document.getElementById('ing-rank-list');
+  rankList.innerHTML = topIng.slice(0,12).map(([name, qty], i) => `
+    <div class="ingredient-rank-item">
+      <div class="rank-num">${i+1}</div>
+      <div class="rank-bar-wrap">
+        <div class="rank-name">${name}</div>
+        <div class="rank-bar-bg">
+          <div class="rank-bar-fill" style="width:${Math.round(qty/maxIng*100)}%"></div>
+        </div>
+      </div>
+      <div class="rank-qty">${Math.round(qty)}g</div>
+    </div>
+  `).join('');
+
+  // Stacked bar - top ingredients across sections
+  const topIngs = topIng.slice(0,6).map(i=>i[0]);
+  const sectionIngData = SECTIONS.map(sec => {
+    const secItems = MENU_DATA[sec];
+    return topIngs.map(ing => {
+      let total = 0;
+      for(const item of secItems) {
+        for(const i of item.ingredients) {
+          if(i.name === ing) total += i.qty;
+        }
+      }
+      return total;
+    });
+  });
+
+  const ingCtx = document.getElementById('chart-ingredients').getContext('2d');
+  const ingColors = ['#FF6B00','#FF8C35','#FFB870','#E55000','#CC4400','#FF4500'];
+  new Chart(ingCtx, {
+    type: 'bar',
+    data: {
+      labels: SECTIONS.map(s=>`دنيا ${s}`),
+      datasets: topIngs.map((ing, i) => ({
+        label: ing,
+        data: sectionIngData.map(d=>d[i]),
+        backgroundColor: ingColors[i],
+        borderRadius: 2,
+      }))
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}g` } }
+      },
+      scales: {
+        x: {
+          stacked: true,
+          ticks: { color: '#888', font: { size: 10 }, maxRotation: 45 },
+          grid: { color: 'rgba(255,107,0,0.06)' }
+        },
+        y: {
+          stacked: true,
+          ticks: { color: '#888' },
+          grid: { color: 'rgba(255,107,0,0.06)' }
+        }
+      }
+    }
+  });
+
+  // Section cards
+  const cards = document.getElementById('section-analysis-cards');
+  cards.innerHTML = `
+    <div style="font-size:20px; font-weight:700; color:var(--text-secondary); margin-bottom:16px;">تحليل كل قسم على حدة 🔬</div>
+    <div class="section-grid">
+      ${SECTIONS.map(sec => {
+        const items = MENU_DATA[sec];
+        const secIng = {};
+        for(const item of items) {
+          for(const ing of item.ingredients) {
+            secIng[ing.name] = (secIng[ing.name]||0) + ing.qty;
+          }
+        }
+        const topSecIng = Object.entries(secIng).sort((a,b)=>b[1]-a[1]).slice(0,3);
+        return `
+          <div class="section-card">
+            <div class="section-card-title">${SECTION_EMOJIS[sec]||'🍽️'} دنيا ${sec}</div>
+            <div style="margin-bottom:8px;"><span style="color:var(--orange-light);font-weight:700">${items.length}</span> <span style="color:var(--text-muted);font-size:13px">صنف</span></div>
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">أكثر الخامات:</div>
+            ${topSecIng.map(([name,qty])=>`
+              <div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(255,107,0,0.06)">
+                <span style="color:var(--text-secondary)">${name}</span>
+                <span style="color:var(--orange-light);font-weight:700">${Math.round(qty)}g</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+// ===== CHATBOT =====
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const q = input.value.trim();
+  if(!q) return;
+  input.value = '';
+  appendMsg(q, 'user');
+  showTyping();
+  setTimeout(()=>{ removeTyping(); appendBotReply(q); }, 600);
+}
+
+function appendMsg(text, type) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${type}`;
+  if(type==='bot') div.innerHTML = `<div class="bot-label">🤖 رسبي بوت</div>${text}`;
+  else div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+let typingEl = null;
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  typingEl = document.createElement('div');
+  typingEl.className = 'typing-indicator';
+  typingEl.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+  msgs.appendChild(typingEl);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+function removeTyping() { if(typingEl) { typingEl.remove(); typingEl=null; } }
+
+function appendBotReply(q) {
+  const reply = generateBotReply(q);
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg bot';
+  div.innerHTML = `<div class="bot-label">🤖 رسبي بوت</div>${reply.html}`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function generateBotReply(q) {
+  q = q.trim();
+  const qLow = q.toLowerCase();
+
+  // Section count
+  for(const sec of SECTIONS) {
+    if(qLow.includes(sec) && (qLow.includes('كم') || qLow.includes('عدد') || qLow.includes('اصناف') || qLow.includes('أصناف'))) {
+      return { html: `قسم <strong>دنيا ${sec}</strong> فيه <span style="color:var(--orange);font-weight:800">${MENU_DATA[sec].length}</span> صنف 🎯<br>هل تريد رؤية قائمتهم؟` };
+    }
+  }
+
+  // Compare
+  if(qLow.includes('قارن') || qLow.includes('الفرق') || qLow.includes('مقارنة')) {
+    const found = ALL_ITEMS.filter(i => q.includes(i.name) || fuzzyScore(q, i.name) > 60).slice(0,2);
+    if(found.length >= 2) {
+      const [a,b] = found;
+      const aIngs = new Set(a.ingredients.map(i=>i.name));
+      const bIngs = new Set(b.ingredients.map(i=>i.name));
+      const common = [...aIngs].filter(x=>bIngs.has(x));
+      const onlyA = [...aIngs].filter(x=>!bIngs.has(x));
+      const onlyB = [...bIngs].filter(x=>!aIngs.has(x));
+      return {
+        html: `
+          <strong>مقارنة:</strong> ${a.name} vs ${b.name}<br><br>
+          ✅ <strong>مكونات مشتركة (${common.length}):</strong> ${common.join('، ')||'لا يوجد'}<br><br>
+          🔸 <strong>حصري في ${a.name}:</strong> ${onlyA.join('، ')||'لا يوجد'}<br>
+          🔹 <strong>حصري في ${b.name}:</strong> ${onlyB.join('، ')||'لا يوجد'}
+        `
+      };
+    }
+  }
+
+  // Ingredient search
+  const ingKeywords = ['فيها','يحتوي','فيه','مكون','خامة','فستق','نوتيلا','مانجو','لوتس','بيكان','كيندر','اوريو','ايس','روشيه','بستاشيو'];
+  let foundIng = null;
+  for(const ing of ingKeywords) {
+    if(qLow.includes(ing)) { foundIng = ing; break; }
+  }
+  if(qLow.includes('أصناف') || qLow.includes('اصناف') || foundIng) {
+    const ingName = qLow.includes('فستق') ? 'فستق حلبي' :
+                    qLow.includes('نوتيلا') ? 'نوتيلا' :
+                    qLow.includes('مانجو') ? 'مانجه قطع' :
+                    qLow.includes('لوتس') ? 'صوص لوتس' :
+                    qLow.includes('بيكان') ? 'بيكان' :
+                    qLow.includes('كيندر') ? 'صوص كيندر' :
+                    qLow.includes('اوريو') ? 'اوريو' :
+                    qLow.includes('بستاشيو') ? 'صوص بستاشيو' :
+                    qLow.includes('ايس') ? 'ايس كريم' :
+                    qLow.includes('روشيه') ? 'شيكولاته روشيه' : null;
+    if(ingName) {
+      const matching = ALL_ITEMS.filter(i=>i.ingredients.some(ing=>ing.name===ingName));
+      if(matching.length > 0) {
+        return { html: `الأصناف اللي فيها <strong>${ingName}</strong> (${matching.length} صنف):<br><br>${matching.slice(0,8).map(i=>`🍽️ ${i.name} <span style="color:var(--text-muted);font-size:12px">(دنيا ${i.section})</span>`).join('<br>')}${matching.length>8 ? `<br>... و${matching.length-8} أصناف أخرى` : ''}` };
+      }
+    }
+  }
+
+  // Find item
+  const results = searchItems(q);
+  if(results.length > 0) {
+    const item = results[0];
+    const recipeText = formatRecipeText(item);
+    const encoded = encodeURIComponent(recipeText);
+    return {
+      html: `
+        <div>وجدت <strong>${results.length}</strong> نتيجة، أهمها:</div>
+        <div class="chat-recipe-card">
+          <div class="chat-recipe-title">${item.name}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">📂 دنيا ${item.section}</div>
+          ${item.ingredients.map(ing=>`
+            <div class="chat-ing-row">
+              <span class="chat-ing-name">${ing.name}</span>
+              <span class="chat-ing-qty">${ing.qty > 0 ? ing.qty+' '+(ing.unit||'') : '—'}</span>
+            </div>
+          `).join('')}
+          <div class="chat-actions">
+            <button class="chat-wa-btn" onclick="shareWhatsApp('${encoded}')">📲 واتساب</button>
+            <button class="chat-copy-btn" onclick="copyText('${encoded}')">📋 نسخ</button>
+          </div>
+        </div>
+        ${results.length > 1 ? `<div style="margin-top:8px;font-size:13px;color:var(--text-muted)">نتائج أخرى: ${results.slice(1,4).map(r=>`<span style="color:var(--orange-light);cursor:pointer" onclick="chatSearchItem('${r.name.replace(/'/g,"\\'")}')">${r.name}</span>`).join('، ')}</div>` : ''}
+      `
+    };
+  }
+
+  // Greetings
+  if(qLow.includes('مرحبا') || qLow.includes('هلا') || qLow.includes('اهلا') || qLow.includes('السلام')) {
+    return { html: 'أهلاً وسهلاً! 😊 كيف أقدر أساعدك في مينيو رسبي قطر؟ اسألني عن أي صنف أو خامة!' };
+  }
+
+  return { html: 'ما قدرت أفهم سؤالك تماماً 🤔 جرب تسأل مثلاً:<br>• "مكونات الطبطبه"<br>• "الأصناف اللي فيها فستق"<br>• "كم صنف في القشطوطه؟"' };
+}
+
+function chatSearchItem(name) {
+  document.getElementById('chat-input').value = `مكونات ${name}`;
+  sendChat();
+}
+
+// ===== NAV =====
+let analyticsInit = false;
+function switchView(name) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(`view-${name}`).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if(name==='analytics' && !analyticsInit) { initAnalytics(); analyticsInit=true; }
+}
+
+// ===== INIT =====
+function init() {
+  // Quick sections in search
+  const qs = document.getElementById('quick-sections');
+  qs.innerHTML = SECTIONS.map(sec => `
+    <div class="section-card" onclick="document.querySelectorAll('.nav-tab')[1].click(); switchViewDirect('sections'); showSectionDetail('${sec}')">
+      <div class="section-card-title">${SECTION_EMOJIS[sec]||'🍽️'} دنيا ${sec}</div>
+      <div class="section-card-count"><span>${MENU_DATA[sec].length}</span> صنف</div>
+    </div>
+  `).join('');
+  initSections();
+}
+
+function switchViewDirect(name) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(`view-${name}`).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((t,i)=>{
+    const views=['search','sections','analytics','chatbot'];
+    if(views[i]===name) t.classList.add('active');
+    else t.classList.remove('active');
+  });
+}
+
+init();
+</script>
+</body>
+</html>
